@@ -33,6 +33,7 @@ export default defineConfig(({ mode }) => {
               name: 'BotsquadWebClient',
               formats: ['es'],
               fileName: 'main',
+              cssFileName: 'style',
             },
             rollupOptions: {
               external: [
@@ -72,6 +73,7 @@ export default defineConfig(({ mode }) => {
     },
     define: {
       'process.env': JSON.stringify(process.env),
+      ...(isProduction ? { 'process.env.NODE_ENV': JSON.stringify('production') } : {}),
     },
   }
 })
